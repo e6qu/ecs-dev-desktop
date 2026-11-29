@@ -1,6 +1,8 @@
 # BUGS.md — ecs-dev-desktop
 
-The November security scan found critical advisories in Next.js 16.4.0 and sanitizer advisories in the editor's DOMPurify 3.4.15. The branch selected Next.js 16.4.6 and DOMPurify 3.5.0, both published more than 24 hours earlier. All 395 web tests, the full 39-task test graph, 23-task build, lint, dead-code and duplication checks passed after these updates. The latest-dependency gate still requires a broader refresh outside the user’s Shauth/infra dependency scope; that scope decision and deployed-browser verification remain pending. Optional ssh2/cpu-features install scripts were explicitly kept disabled after inspecting their native-acceleration-only build behavior.
+## Dependency freshness failure in PR #295
+
+The November 28 run reported stale npm and Terraform dependencies, 21 workspace toolchain pins, eight Open VSX extension pins, and seven OCI indexes. The branch updated all four dependency sources and verified that each mirrored OCI index matched Docker Hub and supported Linux amd64 and arm64. The full dependency freshness gate passed locally. GitHub Actions still needed to verify the refreshed set.
 
 ## Sign-in provider asset
 

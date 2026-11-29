@@ -12,15 +12,15 @@
     "test:integ": "vitest run --config vitest.integ.config.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-ecs": "^3.1149.0",
-    "@aws-sdk/client-secrets-manager": "^3.1149.0",
+    "@aws-sdk/client-ecs": "^3.1179.0",
+    "@aws-sdk/client-secrets-manager": "^3.1179.0",
     "@edd/config": "workspace:*",
     "@edd/core": "workspace:*"
   },
   "devDependencies": {
-    "@aws-sdk/client-iam": "^3.1149.0",
+    "@aws-sdk/client-iam": "^3.1179.0",
     "@edd/aws-itest-support": "workspace:*",
-    "@types/node": "^26.6.5",
-    "fast-check": "^4.10.2"
+    "@types/node": "^26.6.11",
+    "fast-check": "^4.11.0"
   }
 }

@@ -22,7 +22,7 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 # default-jdk-headless (17), so 9.8.1 runs here; a future Gradle that requires
 # Java 21 would reproduce the google-java-format failure exactly, which is why
 # "current" is not resolved at build time. Bump in lockstep with the JDK.
-ARG GRADLE_VERSION=9.8.1
+ARG GRADLE_VERSION=9.9.3
 RUN curl -fsSL "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip" -o /tmp/gradle.zip \
     && unzip -q /tmp/gradle.zip -d /opt \
     && mv "/opt/gradle-${GRADLE_VERSION}" /opt/gradle \
@@ -48,7 +48,7 @@ RUN curl -fsSL "https://github.com/google/google-java-format/releases/download/v
     && google-java-format --version
 
 # Java VS Code language support into the built-in extensions dir (baked at build).
-RUN openvscode-server --install-extension redhat.java@1.56.0 --extensions-dir /opt/openvscode-server/extensions \
+RUN openvscode-server --install-extension redhat.java@1.58.0 --extensions-dir /opt/openvscode-server/extensions \
     && chmod -R a+rX /opt/openvscode-server/extensions
 
 # /opt/gradle/bin isn't on the base PATH — overwrite the PATH drop-ins so login

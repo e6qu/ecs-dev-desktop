@@ -7,7 +7,7 @@
 # The base comes from the Amazon ECR Public copy of Docker's official images,
 # pinned to the index digest Docker Hub serves for the tag: Docker Hub limits
 # anonymous pulls per address, and the shared CI runners exhaust it.
-FROM public.ecr.aws/docker/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 AS builder
+FROM public.ecr.aws/docker/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS builder
 WORKDIR /repo
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack enable && corepack prepare pnpm@10.33.3 --activate
@@ -52,7 +52,7 @@ RUN pnpm --filter @edd/web build
 # the control-plane image must also carry the reconciler bundle. Build it here.
 RUN pnpm --filter @edd/reconciler build
 
-FROM public.ecr.aws/docker/library/node:22-bookworm-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392 AS runner
+FROM public.ecr.aws/docker/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS runner
 WORKDIR /repo
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 ENV NODE_ENV=production

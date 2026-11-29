@@ -22,11 +22,11 @@
     "@edd/storage-ec2": "workspace:*"
   },
   "devDependencies": {
-    "@aws-sdk/client-cloudtrail": "^3.1149.0",
-    "@aws-sdk/client-ecs": "^3.1149.0",
-    "@aws-sdk/client-scheduler": "^3.1149.0",
-    "@types/node": "^26.6.5",
+    "@aws-sdk/client-cloudtrail": "^3.1179.0",
+    "@aws-sdk/client-ecs": "^3.1179.0",
+    "@aws-sdk/client-scheduler": "^3.1179.0",
+    "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
-    "fast-check": "^4.10.2"
+    "fast-check": "^4.11.0"
   }
 }

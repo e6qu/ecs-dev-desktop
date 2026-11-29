@@ -1,6 +1,8 @@
 # DO_NEXT.md — ecs-dev-desktop
 
-The November security scan found critical advisories in Next.js 16.4.0 and sanitizer advisories in the editor's DOMPurify 3.4.15. The branch selected Next.js 16.4.6 and DOMPurify 3.5.0, both published more than 24 hours earlier. All 395 web tests, the full 39-task test graph, 23-task build, lint, dead-code and duplication checks passed after these updates. The latest-dependency gate still requires a broader refresh outside the user’s Shauth/infra dependency scope; that scope decision and deployed-browser verification remain pending. Optional ssh2/cpu-features install scripts were explicitly kept disabled after inspecting their native-acceleration-only build behavior.
+## Finish PR #295 verification
+
+Verify the dependency freshness job, the build and test jobs, and both workspace image architectures on the refreshed pins. After the PR is merged and its immutable images are published, update the infrastructure release pin and rerun the deployed Shauth SSO and logout browser matrix.
 
 ## Verify the sign-in asset repair
 
