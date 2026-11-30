@@ -1,5 +1,11 @@
 # WHAT_WE_DID.md — ecs-dev-desktop
 
+The November 27 security repair moved Next.js to 16.4.6 and DOMPurify to 3.5.0 after their 24-hour release window. The full build, unit, lint, dead-code, and duplication checks passed for that revision.
+
+## 2026-11-27 — Custom-provider sign-in asset
+
+A real shared-deployment browser run identified the nonexistent default Shauth icon. The provider configuration explicitly omitted the unsupported external asset; its text control and OIDC settings remained intact. A provider regression was added before the fix and failed on the missing style setting.
+
 > Durable decisions/lessons + a compressed milestone timeline. For the sockerless
 > issue saga see `BUGS.md`. Append new entries at the bottom (past tense).
 
@@ -4101,3 +4107,5 @@ Coverage grew in two places. The non-type-aware rules now run on `.js`, `.mjs` a
 **2026-10-11 — Dependency freshness on a pull request is judged as of its head commit.** The `check-deps` job judged release age against the moment it ran, so a release that turned a day old during a forty-minute CI run failed a pull request that was current when it was pushed, and with the AWS SDK for JavaScript publishing daily that happened on most runs. `scripts/deps-reference-time.mjs` now gives both freshness checks one reference instant: `CHECK_DEPS_AS_OF`, which CI sets to the pull request head commit's committer time, and now everywhere else. The image-pin check measures age from it, and the Node check widens pnpm's `minimumReleaseAge` by the time since it. Lasting rule: a pull request's dependency verdict depends only on its commit; drift that appears later is caught by the daily `Dependency freshness` workflow on main, judged as of now, and by the next pull request.
 
 **2026-10-11 — Task images in tests and simulator probes moved off Docker Hub.** The simulator's container runtime pulls the image a task definition names, so the adversarial simulator probes, the end-to-end tests, the reconciler's scheduler test and one CI probe still pulled `busybox`, `alpine` and `nginx` anonymously from Docker Hub, and two references to the ECR Public busybox carried no digest. They all moved to ECR Public copies pinned by the index digest Docker Hub serves for the tag (the end-to-end tests share them from `packages/e2e/src/public-images.ts`), and `alpine:3.20`, out of support since April 2026, gave way to the current `alpine`. `scripts/check-base-images.sh` now fails on a Docker Hub copy without a digest anywhere in the tree, and on a task image that names no registry; `scripts/check-image-pins.mjs` finds pinned copies across the whole tree instead of a fixed file list. The same branch moved Bun to 1.4.3 and Prettier in the base image to 3.9.10, because `check-deps` reported them as drifted.
+
+**2026-11-29 — Refreshed the dependencies required by PR #295 CI.** Updated the npm lockfile, AWS Terraform provider for all supported platforms, workspace toolchains, Open VSX extensions, and mirrored base and test images. Verified the full dependency freshness gate, frozen Node install, Terraform validation, and the two Linux architectures in each new OCI index.

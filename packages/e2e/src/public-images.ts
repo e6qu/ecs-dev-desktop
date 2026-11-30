@@ -8,12 +8,12 @@
 
 /** A long-running default command (nginx), so a launched task stays RUNNING. */
 export const NGINX_ALPINE =
-  "public.ecr.aws/docker/library/nginx:alpine@sha256:df221db836e1754089190208cee7eeda94f233197056426eda74a43ab1abeac2";
+  "public.ecr.aws/docker/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae";
 
 /** A small image with `sh` and `httpd`, for tasks that run their own command. */
 export const BUSYBOX =
-  "public.ecr.aws/docker/library/busybox:latest@sha256:fd7dc98638c8e305f4dc34e979f1c0fdfdcaeb0fbf8fcff77ae834b6da3d7e6e";
+  "public.ecr.aws/docker/library/busybox:latest@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4";
 
 /** A small image with a shell and a package-free userland. */
 export const ALPINE =
-  "public.ecr.aws/docker/library/alpine:latest@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6";
+  "public.ecr.aws/docker/library/alpine:latest@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf";

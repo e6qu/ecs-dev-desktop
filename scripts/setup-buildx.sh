@@ -18,7 +18,7 @@ set -euo pipefail
 
 builder="${BUILDX_BUILDER:-edd-ci}"
 attempts=3
-buildkit_image="mirror.gcr.io/moby/buildkit:buildx-stable-1@sha256:cec9f139f45e93c5c69c60f8b07cfad9f43f4ef6b6a6cd917527fea5ff2e3dea"
+buildkit_image="mirror.gcr.io/moby/buildkit:buildx-stable-1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c"
 
 if ! docker buildx inspect "${builder}" >/dev/null 2>&1; then
   docker buildx create --name "${builder}" --driver docker-container \

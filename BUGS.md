@@ -1,5 +1,13 @@
 # BUGS.md — ecs-dev-desktop
 
+## Dependency freshness failure in PR #295
+
+The November 28 run reported stale npm and Terraform dependencies, 21 workspace toolchain pins, eight Open VSX extension pins, and seven OCI indexes. The branch updated all four dependency sources and verified that each mirrored OCI index matched Docker Hub and supported Linux amd64 and arm64. The full dependency freshness gate passed locally. GitHub Actions still needed to verify the refreshed set.
+
+## Sign-in provider asset
+
+The built-in Auth.js page derived an external icon URL from the custom `shauth` provider ID. Chromium blocked its non-image response with `ERR_BLOCKED_BY_ORB`, failing the shared-environment acceptance gate. Setting the provider's supported `style.logo` option to an empty string removes the invalid asset request without changing OIDC behavior. Live deployment verification remains pending.
+
 > Open/resolved bugs in **our** code, plus external blockers tracked upstream.
 
 ## Open

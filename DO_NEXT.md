@@ -1,5 +1,13 @@
 # DO_NEXT.md — ecs-dev-desktop
 
+## Finish PR #295 verification
+
+Verify the dependency freshness job, the build and test jobs, and both workspace image architectures on the refreshed pins. After the PR is merged and its immutable images are published, update the infrastructure release pin and rerun the deployed Shauth SSO and logout browser matrix.
+
+## Verify the sign-in asset repair
+
+Publish the merged provider-icon repair, update the infrastructure image pin, and rerun the complete deployed SSO/logout matrix. The local provider regression and repository CI must pass before merge.
+
 > Immediate work remaining after the current branch. Durable defects live in [BUGS.md](BUGS.md).
 
 ## Release and shared-development deployment

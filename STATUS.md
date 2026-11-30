@@ -1,8 +1,16 @@
 # STATUS.md — ecs-dev-desktop
 
+## November security and CI refresh
+
+The security scan found critical Next.js 16.4.0 advisories and editor sanitizer advisories in DOMPurify 3.4.15. PR #295 updated them to Next.js 16.4.6 and DOMPurify 3.5.0 and fixed the Shauth sign-in icon. The initial repair passed the full build, unit, lint, dead-code, and duplication checks. The dependency freshness run then reported stale npm, Terraform, workspace toolchain, extension, and image pins. The branch refreshed those dependencies and locked AWS provider 6.74.0 for Linux amd64 and both macOS architectures. The full dependency freshness gate, frozen Node install, Terraform validation, and seven registry index checks passed locally. Full CI and deployed browser verification remain pending.
+
+## Sign-in page repair
+
+The shared-deployment browser gate identified a request for the nonexistent external `authjs.dev/img/providers/shauth.svg` icon on the built-in Auth.js sign-in page. The Shauth provider now explicitly omits that icon and retains the labeled sign-in control. Regression checks are in progress; deployment remains pending.
+
 > Current project snapshot. Durable history lives in git and [WHAT_WE_DID.md](WHAT_WE_DID.md).
 
-**Last updated:** 2026-10-10
+**Last updated:** 2026-11-29
 
 ## Current branch
 
