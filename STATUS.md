@@ -4,8 +4,8 @@
 
 Scaleway deployed security refresh #295 at `56ee0d3006f1`. The deployment
 validator then reached the local signed-out page but observed the previous
-workspace tab restart Shauth sign-in. An authenticated workspace tab now
-holds its signed-out state after provider revocation. A fresh tab retains
+workspace tab restart Shauth sign-in. A background refresh now sends an open workspace to its
+signed-out page after provider revocation. Explicit navigation retains
 ordinary OpenID Connect entry. The browser regression exercises both tabs.
 
 ## November security and CI refresh

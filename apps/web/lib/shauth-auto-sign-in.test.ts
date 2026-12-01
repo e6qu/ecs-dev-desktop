@@ -6,7 +6,6 @@ import {
   SIGNING_OUT_MARKER,
   clearAutoSignInMarkers,
   decideAutoSignIn,
-  markAuthenticatedTab,
   markSigningOut,
   type MarkerStorage,
 } from "./shauth-auto-sign-in";
@@ -50,21 +49,17 @@ describe("decideAutoSignIn", () => {
     expect(storage.entries.has(AUTO_SIGN_IN_MARKER)).toBe(false);
   });
 
-  it("sends a previously authenticated tab to the local sign-out page", () => {
+  it("sends a refreshed authenticated workspace to the local sign-out page", () => {
     const storage = memoryStorage();
+    expect(decideAutoSignIn(storage, now, true)).toBe("signed-out");
+    expect(storage.entries.has(AUTO_SIGN_IN_MARKER)).toBe(false);
     expect(decideAutoSignIn(storage, now)).toBe("redirect");
-    markAuthenticatedTab(storage);
-    expect(decideAutoSignIn(storage, now)).toBe("signed-out");
-    clearAutoSignInMarkers(storage);
-    expect(decideAutoSignIn(storage, now)).toBe("signed-out");
-    expect(decideAutoSignIn(memoryStorage(), now)).toBe("redirect");
   });
 
   it("keeps application-initiated sign-out in flight until it finishes", () => {
     const storage = memoryStorage();
-    markAuthenticatedTab(storage);
     markSigningOut(storage, now);
-    expect(decideAutoSignIn(storage, now)).toBe("signing-out");
+    expect(decideAutoSignIn(storage, now, true)).toBe("signing-out");
   });
 
   it("gives sign-out precedence over a stale auto-entry marker", () => {

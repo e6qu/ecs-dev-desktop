@@ -4,7 +4,7 @@
 
 The Scaleway validation run on `56ee0d3006f1` timed out after the revoked
 workspace tab navigated to `/login/shauth`. The workspace refresh now sends
-previously authenticated tabs to the local signed-out page. Deployed
+the previously authenticated document to the local signed-out page. Deployed
 verification follows publication and the infrastructure pin update.
 
 ## Dependency freshness failure in PR #295

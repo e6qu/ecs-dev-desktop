@@ -4111,7 +4111,7 @@ Coverage grew in two places. The non-type-aware rules now run on `.js`, `.mjs` a
 **2026-11-29 — Refreshed the dependencies required by PR #295 CI.** Updated the npm lockfile, AWS Terraform provider for all supported platforms, workspace toolchains, Open VSX extensions, and mirrored base and test images. Verified the full dependency freshness gate, frozen Node install, Terraform validation, and the two Linux architectures in each new OCI index.
 
 **2026-12-01 — Preserved the signed-out landing after provider logout.** A
-workspace tab remembered that it had rendered an authenticated session. If a
+workspace document remembered that it had rendered an authenticated session. If a
 refresh discovered provider revocation, the tab went to `/signed-out` and
 waited for the visible sign-in control. The browser regression covered a
 provider logout in a second tab, the already-open workspace, and a fresh tab.
