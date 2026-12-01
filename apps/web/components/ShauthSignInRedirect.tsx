@@ -7,6 +7,7 @@ import {
   type AutoSignInDecision,
   clearAutoSignInMarkers,
   decideAutoSignIn,
+  markAuthenticatedTab,
 } from "../lib/shauth-auto-sign-in";
 import { ShauthSignInLink } from "./ShauthSignInLink";
 
@@ -28,14 +29,15 @@ function decide(): AutoSignInDecision {
  * Clears the per-tab markers; mounted by signed-in pages and by the signed-out
  * landing, the two states in which the tab is settled (see lib/shauth-auto-sign-in).
  */
-export function ShauthAutoSignInReset() {
+export function ShauthAutoSignInReset({ authenticated = false }: { authenticated?: boolean }) {
   useEffect(() => {
     try {
-      clearAutoSignInMarkers(window.sessionStorage);
+      if (authenticated) markAuthenticatedTab(window.sessionStorage);
+      else clearAutoSignInMarkers(window.sessionStorage);
     } catch {
       // Storage unavailable: nothing to clear.
     }
-  }, []);
+  }, [authenticated]);
   return null;
 }
 
@@ -57,7 +59,10 @@ export function ShauthSignInRedirect() {
     const next = decide();
     setDecision(next);
     if (next === "redirect") window.location.replace(SHAUTH_SIGN_IN_PATH);
+    if (next === "signed-out") window.location.replace("/signed-out");
   }, []);
+
+  if (decision === "signed-out") return null;
 
   if (decision === "hold") {
     return (

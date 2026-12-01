@@ -230,9 +230,12 @@ try {
   await page.locator("#password").fill(password);
   await page.getByRole("button", { name: "Sign in with password" }).click();
   await waitForApplication(page, navigationTrace, browserErrors);
-  await page.goto(`${providerOrigin}/logout`);
-  await page.getByRole("button", { name: "Sign out of all apps", exact: true }).click();
-  await waitForURL(page, `${providerOrigin}/signed-out`, navigationTrace, browserErrors);
+  await page.getByRole("heading", { name: "Your workspaces" }).waitFor();
+  const providerLogoutPage = await context.newPage();
+  await providerLogoutPage.goto(`${providerOrigin}/logout`);
+  await providerLogoutPage.getByRole("button", { name: "Sign out of all apps", exact: true }).click();
+  await providerLogoutPage.waitForURL(`${providerOrigin}/signed-out`);
+  await providerLogoutPage.close();
   // Back-Channel Logout is asynchronous by specification: the provider posts a
   // logout token to every relying party and returns the browser without waiting
   // for any of them to answer. Reaching the signed-out page therefore does not
@@ -250,9 +253,20 @@ try {
     401,
     `provider logout left protected API open for ${PROVIDER_LOGOUT_REVOCATION_MS}ms: ${revoked.body}`,
   );
-  await page.goto(`${applicationOrigin}/workspaces`);
-  await page.waitForURL((url) => url.origin === providerOrigin && url.pathname === "/login");
-  await page.locator("#password").waitFor();
+  await page.bringToFront();
+  await waitForURL(page, `${applicationOrigin}/signed-out`, navigationTrace, browserErrors);
+  await page.getByRole("link", { name: "Sign in with Shauth", exact: true }).waitFor();
+  await page.goto(`${applicationOrigin}/auth/validation`);
+  await waitForURL(page, `${applicationOrigin}/signed-out`, navigationTrace, browserErrors);
+  await page.getByRole("link", { name: "Sign in with Shauth", exact: true }).waitFor();
+  await page.reload();
+  await page.getByRole("link", { name: "Sign in with Shauth", exact: true }).waitFor();
+
+  const freshTab = await context.newPage();
+  await freshTab.goto(`${applicationOrigin}/workspaces`);
+  await freshTab.waitForURL((url) => url.origin === providerOrigin && url.pathname === "/login");
+  await freshTab.locator("#password").waitFor();
+  await freshTab.close();
 
   assert.deepEqual(browserErrors, [], [...navigationTrace, ...browserErrors].join("\n"));
 } finally {
