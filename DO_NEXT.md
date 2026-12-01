@@ -5,6 +5,8 @@
 The CI dependency refresh moved the AWS SDK, React Router, workspace pnpm,
 and the Python `ty` extension to the versions required by the freshness and
 security checks. Confirm the full CI run on the refreshed lockfile.
+The workspace fixture downloaded Trivy from the pinned release with bounded
+retries and verified the upstream archive checksum before installation.
 
 Publish the provider-logout repair, update the Scaleway control-plane image
 and catalog revision, and rerun the live Shauth browser and logout matrix.

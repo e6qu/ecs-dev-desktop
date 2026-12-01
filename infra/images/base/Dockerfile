@@ -144,11 +144,28 @@ RUN npm install -g "prettier@${PRETTIER_VERSION}" "oxlint@${OXLINT_VERSION}" "ox
 # binary into /usr/local/bin (on PATH for every shell); its vuln DB is fetched lazily
 # at first scan, not baked. Language-agnostic, so it lives in base (every variant
 # inherits it); per-language SCA (e.g. cargo-audit) is added by the variants.
-# PINNED: the installer takes a release tag; without one it installs the newest.
 ARG TRIVY_VERSION=v0.76.2
-RUN curl -fsSL "https://raw.githubusercontent.com/aquasecurity/trivy/${TRIVY_VERSION}/contrib/install.sh" \
-      | sh -s -- -b /usr/local/bin "${TRIVY_VERSION}" \
-    && trivy --version
+RUN set -eu; \
+    case "$(dpkg --print-architecture)" in \
+      amd64) arch=64bit ;; \
+      arm64) arch=ARM64 ;; \
+      *) echo "Unsupported Trivy architecture: $(dpkg --print-architecture)" >&2; exit 1 ;; \
+    esac; \
+    release="https://github.com/aquasecurity/trivy/releases/download/${TRIVY_VERSION}"; \
+    version="${TRIVY_VERSION#v}"; \
+    archive="trivy_${version}_Linux-${arch}.tar.gz"; \
+    work="$(mktemp -d)"; \
+    trap 'rm -rf "$work"' EXIT; \
+    cd "$work"; \
+    curl -fsSL --connect-timeout 10 --max-time 90 --retry 4 --retry-all-errors --retry-max-time 180 \
+      --output checksums.txt "${release}/trivy_${version}_checksums.txt"; \
+    awk -v file="$archive" '$2 == file { print; matches++ } END { exit matches != 1 }' checksums.txt > checksum; \
+    curl -fsSL --connect-timeout 10 --max-time 90 --retry 4 --retry-all-errors --retry-max-time 180 \
+      --output "$archive" "${release}/${archive}"; \
+    sha256sum --strict -c checksum; \
+    tar -xzf "$archive" trivy; \
+    install -m 0755 trivy /usr/local/bin/trivy; \
+    trivy --version
 
 # User-installable CLIs without root: the system npm prefix is /usr/local (root-
 # owned), so `npm install -g` would EACCES for the non-root `workspace` user. Point
