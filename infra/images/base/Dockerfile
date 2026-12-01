@@ -125,7 +125,7 @@ RUN cd /tmp/edd-ui-extension \
 # PINNED: every unversioned name here tracked npm's latest at build time; opencode
 # was already pinned, which is the convention the rest now follows.
 ARG PRETTIER_VERSION=3.10.1
-ARG OXLINT_VERSION=1.95.0
+ARG OXLINT_VERSION=1.96.0
 ARG OXLINT_TSGOLINT_VERSION=7.0.2009
 ARG KNIP_VERSION=6.49.0
 ARG JSCPD_VERSION=5.4.3
