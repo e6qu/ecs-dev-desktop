@@ -1,12 +1,20 @@
 # STATUS.md — ecs-dev-desktop
 
+## Shauth provider logout
+
+Scaleway deployed security refresh #295 at `56ee0d3006f1`. The deployment
+validator then reached the local signed-out page but observed the previous
+workspace tab restart Shauth sign-in. A background refresh now sends an open workspace to its
+signed-out page after provider revocation. Explicit navigation retains
+ordinary OpenID Connect entry. The browser regression exercises both tabs.
+
 ## November security and CI refresh
 
-The security scan found critical Next.js 16.4.0 advisories and editor sanitizer advisories in DOMPurify 3.4.15. PR #295 updated them to Next.js 16.4.6 and DOMPurify 3.5.0 and fixed the Shauth sign-in icon. The initial repair passed the full build, unit, lint, dead-code, and duplication checks. The dependency freshness run then reported stale npm, Terraform, workspace toolchain, extension, and image pins. The branch refreshed those dependencies and locked AWS provider 6.74.0 for Linux amd64 and both macOS architectures. The full dependency freshness gate, frozen Node install, Terraform validation, and seven registry index checks passed locally. Full CI and deployed browser verification remain pending.
+The security scan found critical Next.js 16.4.0 advisories and editor sanitizer advisories in DOMPurify 3.4.15. PR #295 updated them to Next.js 16.4.6 and DOMPurify 3.5.0 and fixed the Shauth sign-in icon. The initial repair passed the full build, unit, lint, dead-code, and duplication checks. The dependency freshness run then reported stale npm, Terraform, workspace toolchain, extension, and image pins. The branch refreshed those dependencies and locked AWS provider 6.74.0 for Linux amd64 and both macOS architectures. The full dependency freshness gate, frozen Node install, Terraform validation, and seven registry index checks passed locally. The security release merged and reached the Scaleway control plane.
 
 ## Sign-in page repair
 
-The shared-deployment browser gate identified a request for the nonexistent external `authjs.dev/img/providers/shauth.svg` icon on the built-in Auth.js sign-in page. The Shauth provider now explicitly omits that icon and retains the labeled sign-in control. Regression checks are in progress; deployment remains pending.
+The shared-deployment browser gate identified a request for the nonexistent external `authjs.dev/img/providers/shauth.svg` icon on the built-in Auth.js sign-in page. The Shauth provider now explicitly omits that icon and retains the labeled sign-in control. The icon repair reached the Scaleway deployment.
 
 > Current project snapshot. Durable history lives in git and [WHAT_WE_DID.md](WHAT_WE_DID.md).
 

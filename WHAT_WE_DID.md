@@ -4109,3 +4109,9 @@ Coverage grew in two places. The non-type-aware rules now run on `.js`, `.mjs` a
 **2026-10-11 — Task images in tests and simulator probes moved off Docker Hub.** The simulator's container runtime pulls the image a task definition names, so the adversarial simulator probes, the end-to-end tests, the reconciler's scheduler test and one CI probe still pulled `busybox`, `alpine` and `nginx` anonymously from Docker Hub, and two references to the ECR Public busybox carried no digest. They all moved to ECR Public copies pinned by the index digest Docker Hub serves for the tag (the end-to-end tests share them from `packages/e2e/src/public-images.ts`), and `alpine:3.20`, out of support since April 2026, gave way to the current `alpine`. `scripts/check-base-images.sh` now fails on a Docker Hub copy without a digest anywhere in the tree, and on a task image that names no registry; `scripts/check-image-pins.mjs` finds pinned copies across the whole tree instead of a fixed file list. The same branch moved Bun to 1.4.3 and Prettier in the base image to 3.9.10, because `check-deps` reported them as drifted.
 
 **2026-11-29 — Refreshed the dependencies required by PR #295 CI.** Updated the npm lockfile, AWS Terraform provider for all supported platforms, workspace toolchains, Open VSX extensions, and mirrored base and test images. Verified the full dependency freshness gate, frozen Node install, Terraform validation, and the two Linux architectures in each new OCI index.
+
+**2026-12-01 — Preserved the signed-out landing after provider logout.** A
+workspace document remembered that it had rendered an authenticated session. If a
+refresh discovered provider revocation, the tab went to `/signed-out` and
+waited for the visible sign-in control. The browser regression covered a
+provider logout in a second tab, the already-open workspace, and a fresh tab.

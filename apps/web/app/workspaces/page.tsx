@@ -76,7 +76,7 @@ export default async function WorkspacesPage({
       <LiveRefresh intervalMs={WORKSPACE_LIST_REFRESH_MS} />
       {/* A signed-in render proves the last Shauth entry produced a session, so
           re-arm the one-shot automatic sign-in for this tab. */}
-      <ShauthAutoSignInReset />
+      <ShauthAutoSignInReset authenticated />
       <div className="page-head">
         <div>
           <div className="kicker">workspaces</div>

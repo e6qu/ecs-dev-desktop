@@ -1,5 +1,12 @@
 # BUGS.md — ecs-dev-desktop
 
+## Workspace refresh during Shauth provider logout
+
+The Scaleway validation run on `56ee0d3006f1` timed out after the revoked
+workspace tab navigated to `/login/shauth`. The workspace refresh now sends
+the previously authenticated document to the local signed-out page. Deployed
+verification follows publication and the infrastructure pin update.
+
 ## Dependency freshness failure in PR #295
 
 The November 28 run reported stale npm and Terraform dependencies, 21 workspace toolchain pins, eight Open VSX extension pins, and seven OCI indexes. The branch updated all four dependency sources and verified that each mirrored OCI index matched Docker Hub and supported Linux amd64 and arm64. The full dependency freshness gate passed locally. GitHub Actions still needed to verify the refreshed set.

@@ -4,7 +4,7 @@
  * Per-tab state behind Shauth auto-entry — pure over a Storage-shaped port so the
  * decision is unit-testable without a DOM.
  *
- * Two markers, both in `sessionStorage` (tab-scoped, gone when the tab closes):
+ * Two `sessionStorage` markers belong to each browser tab:
  *
  * - {@link AUTO_SIGN_IN_MARKER}: set when this tab auto-enters Shauth, cleared once
  *   a signed-in page renders. Landing signed out while it is still set means the
@@ -35,14 +35,21 @@ export type AutoSignInDecision =
   /** A previous auto-entry did not produce a session: show the explicit control. */
   | "hold"
   /** This tab is signing out: never start a new sign-in underneath it. */
-  | "signing-out";
+  | "signing-out"
+  /** A previously authenticated tab lost its session. */
+  | "signed-out";
 
 /**
  * Decide what a signed-out render should do. Sets the auto-entry marker when it
  * decides to redirect, so the next signed-out render in this tab holds instead.
  */
-export function decideAutoSignIn(storage: MarkerStorage, now: () => string): AutoSignInDecision {
+export function decideAutoSignIn(
+  storage: MarkerStorage,
+  now: () => string,
+  documentRenderedWorkspace = false,
+): AutoSignInDecision {
   if (storage.getItem(SIGNING_OUT_MARKER) !== null) return "signing-out";
+  if (documentRenderedWorkspace) return "signed-out";
   if (storage.getItem(AUTO_SIGN_IN_MARKER) !== null) return "hold";
   storage.setItem(AUTO_SIGN_IN_MARKER, now());
   return "redirect";

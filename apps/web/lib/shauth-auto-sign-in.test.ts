@@ -49,6 +49,19 @@ describe("decideAutoSignIn", () => {
     expect(storage.entries.has(AUTO_SIGN_IN_MARKER)).toBe(false);
   });
 
+  it("sends a refreshed authenticated workspace to the local sign-out page", () => {
+    const storage = memoryStorage();
+    expect(decideAutoSignIn(storage, now, true)).toBe("signed-out");
+    expect(storage.entries.has(AUTO_SIGN_IN_MARKER)).toBe(false);
+    expect(decideAutoSignIn(storage, now)).toBe("redirect");
+  });
+
+  it("keeps application-initiated sign-out in flight until it finishes", () => {
+    const storage = memoryStorage();
+    markSigningOut(storage, now);
+    expect(decideAutoSignIn(storage, now, true)).toBe("signing-out");
+  });
+
   it("gives sign-out precedence over a stale auto-entry marker", () => {
     const storage = memoryStorage();
     decideAutoSignIn(storage, now);

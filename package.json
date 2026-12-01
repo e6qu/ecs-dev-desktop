@@ -26,7 +26,7 @@
     "@types/node": "^26.6.11",
     "jscpd": "^5.4.3",
     "knip": "^6.49.0",
-    "oxlint": "^1.95.0",
+    "oxlint": "^1.96.0",
     "oxlint-tsgolint": "^7.0.2009",
     "turbo": "^2.11.13",
     "typescript": "^7.0.2",
@@ -35,7 +35,7 @@
   },
   "pnpm": {
     "overrides": {
-      "react-router": "8.4.0",
+      "react-router": "8.5.1",
       "sharp": "0.35.5",
       "postcss": "8.5.29",
       "monaco-editor>dompurify": "3.5.0"

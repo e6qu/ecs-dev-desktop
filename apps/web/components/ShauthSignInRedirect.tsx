@@ -13,29 +13,32 @@ import { ShauthSignInLink } from "./ShauthSignInLink";
 const SHAUTH_SIGN_IN_PATH = "/login/shauth";
 
 const isoNow = (): string => new Date().toISOString();
+let documentRenderedWorkspace = false;
 
 function decide(): AutoSignInDecision {
   try {
-    return decideAutoSignIn(window.sessionStorage, isoNow);
+    return decideAutoSignIn(window.sessionStorage, isoNow, documentRenderedWorkspace);
   } catch {
     // Storage unavailable (privacy mode): retries cannot be bounded, so never
     // auto-redirect — fall back to the explicit sign-in control.
-    return "hold";
+    return documentRenderedWorkspace ? "signed-out" : "hold";
   }
 }
 
 /**
- * Clears the per-tab markers; mounted by signed-in pages and by the signed-out
- * landing, the two states in which the tab is settled (see lib/shauth-auto-sign-in).
+ * Clears transient sign-in markers when the browser settles. A workspace
+ * refresh can tell that its current document had a session. A new document
+ * still starts the normal sign-in flow.
  */
-export function ShauthAutoSignInReset() {
+export function ShauthAutoSignInReset({ authenticated = false }: { authenticated?: boolean }) {
   useEffect(() => {
+    if (authenticated) documentRenderedWorkspace = true;
     try {
       clearAutoSignInMarkers(window.sessionStorage);
     } catch {
       // Storage unavailable: nothing to clear.
     }
-  }, []);
+  }, [authenticated]);
   return null;
 }
 
@@ -57,7 +60,10 @@ export function ShauthSignInRedirect() {
     const next = decide();
     setDecision(next);
     if (next === "redirect") window.location.replace(SHAUTH_SIGN_IN_PATH);
+    if (next === "signed-out") window.location.replace("/signed-out");
   }, []);
+
+  if (decision === "signed-out") return null;
 
   if (decision === "hold") {
     return (

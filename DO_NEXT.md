@@ -1,12 +1,17 @@
 # DO_NEXT.md — ecs-dev-desktop
 
-## Finish PR #295 verification
+## Verify provider logout on Scaleway
 
-Verify the dependency freshness job, the build and test jobs, and both workspace image architectures on the refreshed pins. After the PR is merged and its immutable images are published, update the infrastructure release pin and rerun the deployed Shauth SSO and logout browser matrix.
+The CI dependency refresh moved the AWS SDK, React Router, workspace pnpm,
+and the Python `ty` extension to the versions required by the freshness and
+security checks. Confirm the full CI run on the refreshed lockfile.
+The workspace fixture downloaded Trivy from the pinned release with bounded
+retries and verified the upstream archive checksum before installation.
 
-## Verify the sign-in asset repair
-
-Publish the merged provider-icon repair, update the infrastructure image pin, and rerun the complete deployed SSO/logout matrix. The local provider regression and repository CI must pass before merge.
+Publish the provider-logout repair, update the Scaleway control-plane image
+and catalog revision, and rerun the live Shauth browser and logout matrix.
+The published deployment already carried the security and icon fixes from
+PR #295.
 
 > Immediate work remaining after the current branch. Durable defects live in [BUGS.md](BUGS.md).
 
